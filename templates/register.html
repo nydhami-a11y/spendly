@@ -4,41 +4,101 @@
 
 {% block content %}
 
-<section class="auth-section">
-    <div class="auth-container">
+<section class="auth-section register-section">
+    <div class="register-wrapper">
 
         <div class="auth-header">
             <h1 class="auth-title">Create your account</h1>
             <p class="auth-subtitle">Start tracking your expenses today</p>
         </div>
 
-        <div class="auth-card">
-            {% if error %}
-            <div class="auth-error">{{ error }}</div>
-            {% endif %}
+        <div class="register-layout">
 
-            <form method="POST" action="/register">
-                <div class="form-group">
-                    <label for="name">Full name</label>
-                    <input type="text" id="name" name="name"
-                           class="form-input" placeholder="Nitish Kumar"
-                           required autofocus>
-                </div>
-                <div class="form-group">
-                    <label for="email">Email address</label>
-                    <input type="email" id="email" name="email"
-                           class="form-input" placeholder="nitish@example.com"
-                           required>
-                </div>
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" name="password"
-                           class="form-input" placeholder="Min. 8 characters"
-                           required>
-                </div>
-                <button type="submit" class="btn-submit">Create account</button>
-            </form>
-        </div>
+            <!-- Form card -->
+            <div class="auth-card register-card">
+                {% if error %}
+                <div class="auth-error">{{ error }}</div>
+                {% endif %}
+                <div class="auth-error" id="js-error" style="display:none;"></div>
+
+                <form method="POST" action="/register" id="register-form" novalidate>
+
+                    <div class="form-group">
+                        <label for="name">Full name</label>
+                        <input type="text" id="name" name="name"
+                               class="form-input" placeholder="Nitish Kumar"
+                               required autofocus>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+                        <input type="email" id="email" name="email"
+                               class="form-input" placeholder="nitish@example.com"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-wrap">
+                            <input type="password" id="password" name="password"
+                                   class="form-input" placeholder="Follow Password Rules"
+                                   required>
+                            <button type="button" class="pw-toggle" data-target="password" aria-label="Show password">
+                                <svg class="icon-eye" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                                </svg>
+                                <svg class="icon-eye-off" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm_password">Confirm password</label>
+                        <div class="input-wrap">
+                            <input type="password" id="confirm_password" name="confirm_password"
+                                   class="form-input" placeholder="Repeat your password"
+                                   disabled>
+                            <button type="button" class="pw-toggle" data-target="confirm_password" aria-label="Show confirm password">
+                                <svg class="icon-eye" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                                </svg>
+                                <svg class="icon-eye-off" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Create account</button>
+                </form>
+            </div>
+
+            <!-- Password rules panel -->
+            <div class="pw-rules-panel">
+                <p class="pw-rules-heading">Password Rules</p>
+                <ul class="pw-rules-list">
+                    <li class="pw-rule" id="rule-length">
+                        <span class="pw-rule-icon">&#9900;</span>
+                        Password must be at least 14 characters long.
+                    </li>
+                    <li class="pw-rule" id="rule-upper">
+                        <span class="pw-rule-icon">&#9900;</span>
+                        Password must contain at least one uppercase letter.
+                    </li>
+                    <li class="pw-rule" id="rule-special">
+                        <span class="pw-rule-icon">&#9900;</span>
+                        Password must contain at least one special character.
+                    </li>
+                    <li class="pw-rule" id="rule-number">
+                        <span class="pw-rule-icon">&#9900;</span>
+                        Password must contain at least one number.
+                    </li>
+                </ul>
+            </div>
+
+        </div><!-- /.register-layout -->
 
         <p class="auth-switch">
             Already have an account?
@@ -48,4 +108,135 @@
     </div>
 </section>
 
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+    const nameInput    = document.getElementById('name');
+    const emailInput   = document.getElementById('email');
+    const pwInput      = document.getElementById('password');
+    const confirmInput = document.getElementById('confirm_password');
+    const form         = document.getElementById('register-form');
+    const jsError      = document.getElementById('js-error');
+
+    const ruleFns = {
+        'rule-length':  pw => pw.length >= 14,
+        'rule-upper':   pw => /[A-Z]/.test(pw),
+        'rule-special': pw => /[!@#$%^&*()\[\]{}\-_=+|;:'",.<>?\\/`~]/.test(pw),
+        'rule-number':  pw => /[0-9]/.test(pw),
+    };
+
+    function checkAllRules(pw) {
+        return Object.values(ruleFns).every(fn => fn(pw));
+    }
+
+    /* ---- Password rules live update ---- */
+    function updateRules() {
+        const pw = pwInput.value;
+        for (const [id, fn] of Object.entries(ruleFns)) {
+            const li   = document.getElementById(id);
+            const icon = li.querySelector('.pw-rule-icon');
+            const met  = fn(pw);
+            li.classList.toggle('pw-rule-met', met);
+            icon.textContent = met ? '✓' : '⬤';
+        }
+        const allMet = checkAllRules(pw);
+        confirmInput.disabled = !allMet;
+        if (!allMet) {
+            confirmInput.value = '';
+            confirmInput.classList.remove('form-input-match');
+        } else {
+            updateConfirmMatch();
+        }
+    }
+
+    /* ---- Confirm password match indicator ---- */
+    function updateConfirmMatch() {
+        if (!confirmInput.disabled && confirmInput.value.length > 0) {
+            const matches = confirmInput.value === pwInput.value;
+            confirmInput.classList.toggle('form-input-match', matches);
+            confirmInput.classList.toggle('form-input-mismatch', !matches);
+        } else {
+            confirmInput.classList.remove('form-input-match', 'form-input-mismatch');
+        }
+    }
+
+    /* ---- Show / hide password toggle ---- */
+    document.querySelectorAll('.pw-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const input   = document.getElementById(this.dataset.target);
+            const isHidden = input.type === 'password';
+            input.type = isHidden ? 'text' : 'password';
+            this.querySelector('.icon-eye').style.display     = isHidden ? 'none'  : '';
+            this.querySelector('.icon-eye-off').style.display = isHidden ? ''      : 'none';
+            this.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+        });
+    });
+
+    /* ---- Error helpers ---- */
+    function showError(msg) {
+        jsError.textContent = msg;
+        jsError.style.display = 'block';
+        jsError.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function hideError() {
+        jsError.style.display = 'none';
+    }
+
+    /* ---- Event listeners ---- */
+    pwInput.addEventListener('input', updateRules);
+    confirmInput.addEventListener('input', updateConfirmMatch);
+
+    /* ---- Form submit validation ---- */
+    form.addEventListener('submit', function (e) {
+        hideError();
+
+        const name    = nameInput.value.trim();
+        const email   = emailInput.value.trim();
+        const pw      = pwInput.value;
+        const confirm = confirmInput.value;
+
+        if (!name || !email || !pw || !confirm) {
+            e.preventDefault();
+            showError('All fields are required.');
+            return;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            e.preventDefault();
+            showError('Please enter a valid email address.');
+            return;
+        }
+
+        if (!ruleFns['rule-length'](pw)) {
+            e.preventDefault();
+            showError('Password must be at least 14 characters long.');
+            return;
+        }
+        if (!ruleFns['rule-upper'](pw)) {
+            e.preventDefault();
+            showError('Password must contain at least one uppercase letter.');
+            return;
+        }
+        if (!ruleFns['rule-special'](pw)) {
+            e.preventDefault();
+            showError('Password must contain at least one special character.');
+            return;
+        }
+        if (!ruleFns['rule-number'](pw)) {
+            e.preventDefault();
+            showError('Password must contain at least one number.');
+            return;
+        }
+
+        if (pw !== confirm) {
+            e.preventDefault();
+            showError('Passwords do not match.');
+            return;
+        }
+    });
+})();
+</script>
 {% endblock %}
